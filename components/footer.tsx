@@ -37,7 +37,7 @@ export function Footer() {
 
           {columns.map((c) => (
             <div key={c.title}>
-              <h4 className="font-inter text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
+              <h4 className="font-body text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
                 {c.title}
               </h4>
               <ul className="mt-4 flex flex-col gap-3">

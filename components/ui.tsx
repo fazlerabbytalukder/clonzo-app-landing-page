@@ -13,7 +13,7 @@ export function Logo({ className = "" }: { className?: string }) {
         height={512}
         className="block size-9 rounded-[10px]"
       />
-      <span className="font-sora text-[19px] leading-none font-bold tracking-[-0.02em] text-ink">
+      <span className="font-heading text-[19px] leading-none font-bold tracking-[-0.02em] text-ink">
         {site.name}
       </span>
     </span>
@@ -23,11 +23,11 @@ export function Logo({ className = "" }: { className?: string }) {
 /* ---------------------------------------------------------------- buttons */
 
 const buttonBase =
-  "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full px-6 font-inter text-[15px] font-semibold whitespace-nowrap transition-[transform,box-shadow,background-color,color] duration-300 ease-bounce hover:scale-[1.03] active:scale-[0.98]";
+  "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full px-6 font-body text-[15px] font-semibold whitespace-nowrap transition-[transform,box-shadow,background-color,color] duration-300 ease-bounce hover:scale-[1.03] active:scale-[0.98]";
 
 /** Same buttons without any hover or press motion. */
 const buttonStatic =
-  "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full px-6 font-inter text-[15px] font-semibold whitespace-nowrap";
+  "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full px-6 font-body text-[15px] font-semibold whitespace-nowrap";
 
 export const staticButtonStyles = {
   primary: `${buttonStatic} bg-brand text-white shadow-glow`,
@@ -86,7 +86,7 @@ export function SectionHeading({
       className={`flex flex-col gap-4 ${center ? "items-center text-center" : "items-start text-left"}`}
     >
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="max-w-[760px] text-[52px] max-lg:text-[40px] max-md:text-[32px]">
+      <h2 className="max-w-[820px] text-[42px] leading-[1.15] max-lg:text-[34px] max-md:text-[28px]">
         {title}
       </h2>
       {text && (
@@ -164,7 +164,7 @@ export function AppTile({
     <span
       aria-hidden="true"
       style={{ backgroundColor: a.bg, color: a.fg }}
-      className={`inline-grid shrink-0 place-items-center font-inter font-bold ${className}`}
+      className={`inline-grid shrink-0 place-items-center font-body font-bold ${className}`}
     >
       {a.short}
     </span>

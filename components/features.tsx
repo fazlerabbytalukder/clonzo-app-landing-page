@@ -124,7 +124,7 @@ export function Features() {
                     delay={(i + 1) * 100}
                     className="rounded-tile bg-card p-5 shadow-card ring-1 ring-line max-sm:p-4"
                   >
-                    <div className="text-gradient font-sora text-[40px] leading-none font-bold tracking-[-0.03em] max-sm:text-[30px]">
+                    <div className="text-gradient font-heading text-[40px] leading-none font-bold tracking-[-0.03em] max-sm:text-[30px]">
                       {s.value}
                     </div>
                     <p className="mt-2 text-[14px] leading-[1.5]">{s.text}</p>
@@ -199,7 +199,7 @@ export function Features() {
                   <h3 className="mt-5 flex items-center gap-2 text-[17px] tracking-[-0.01em]">
                     {f.title}
                     {f.premium && (
-                      <span className="rounded-full bg-premium-soft px-2 py-0.5 font-inter text-[11px] font-bold tracking-normal text-premium">
+                      <span className="rounded-full bg-premium-soft px-2 py-0.5 font-body text-[11px] font-bold tracking-normal text-premium">
                         Premium
                       </span>
                     )}

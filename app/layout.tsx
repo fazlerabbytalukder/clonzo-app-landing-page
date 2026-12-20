@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Poppins, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora-sans",
+/** Headings */
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
-  variable: "--font-inter-sans",
+/** Body text */
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
+    <html lang="en" className={`${unbounded.variable} ${poppins.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -118,8 +118,8 @@
 }
 
 @theme inline {
-  --font-sora: var(--font-sora-sans), sans-serif;
-  --font-inter: var(--font-inter-sans), sans-serif;
+  --font-heading: var(--font-unbounded), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
 }
 
 /* Base element styles for the Duplix design system. */
@@ -134,7 +134,7 @@
     margin: 0;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-inter);
+    font-family: var(--font-poppins), sans-serif;
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -145,7 +145,7 @@
   h3,
   h4 {
     margin: 0;
-    font-family: var(--font-sora);
+    font-family: var(--font-unbounded), sans-serif;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;

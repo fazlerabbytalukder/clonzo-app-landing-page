@@ -78,14 +78,14 @@ export function HowItWorks() {
                   }`}
                 >
                   <span
-                    className={`grid size-9 shrink-0 place-items-center rounded-full font-sora text-[14px] font-bold transition-colors duration-300 ${
+                    className={`grid size-9 shrink-0 place-items-center rounded-full font-heading text-[14px] font-bold transition-colors duration-300 ${
                       on ? "bg-brand text-white shadow-glow" : "bg-lavender-soft text-primary"
                     }`}
                   >
                     {i + 1}
                   </span>
                   <span>
-                    <span className="block font-sora text-[18px] font-bold tracking-[-0.01em] text-ink">
+                    <span className="block font-heading text-[18px] font-bold tracking-[-0.01em] text-ink">
                       {s.title}
                     </span>
                     <span

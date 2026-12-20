@@ -31,7 +31,7 @@ export function Cta() {
             ))}
 
             <div className="relative mx-auto max-w-[620px]">
-              <h2 className="text-[52px] text-white max-lg:text-[40px] max-sm:text-[32px]">
+              <h2 className="text-[42px] leading-[1.15] text-white max-lg:text-[34px] max-sm:text-[26px]">
                 Your second account is one tap away
               </h2>
               <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-white/75 max-sm:text-[15px]">

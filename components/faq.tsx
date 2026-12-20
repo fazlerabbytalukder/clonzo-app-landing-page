@@ -83,7 +83,7 @@ export function Faq() {
                     aria-controls={`faq-${i}`}
                     id={`faq-q-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-sora text-[17px] font-semibold tracking-[-0.01em] text-ink max-sm:px-5 max-sm:text-[16px]"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-heading text-[17px] font-semibold tracking-[-0.01em] text-ink max-sm:px-5 max-sm:text-[16px]"
                   >
                     {f.q}
                     <span

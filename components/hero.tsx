@@ -161,7 +161,7 @@ export function Hero() {
   }, []);
 
   return (
-    <div id="top" className="-mt-[76px] h-[340vh] max-md:h-[280vh] max-sm:-mt-[68px]">
+    <div id="top" className="-mt-[76px] h-[340vh] overflow-x-clip max-md:h-[280vh] max-sm:-mt-[68px]">
       <div ref={sectionRef} className="h-full pb-20">
         <div className="mx-auto h-full px-8 pt-[108px] pb-7 max-lg:px-5 max-sm:px-3 max-sm:pt-[84px]">
           <div className="relative flex h-full flex-col items-center gap-y-[60px] max-sm:gap-y-[30px]">
@@ -176,14 +176,14 @@ export function Hero() {
                 </span>
               </div>
               <div className="animate-load-in [animation-delay:150ms]">
-                <h1 className="max-w-[900px] text-[76px] leading-[1.02] font-extrabold tracking-[-0.035em] max-lg:text-[56px] max-md:text-[44px] max-sm:text-[10.5vw]">
+                <h1 className="max-w-[1100px] text-[60px] leading-[1.1] font-bold tracking-[-0.03em] max-lg:text-[46px] max-md:text-[36px] max-sm:text-[8.4vw]">
                   Run every account
                   <br />
                   <span className="text-gradient">from a single device.</span>
                 </h1>
               </div>
               <div className="animate-load-in [animation-delay:300ms]">
-                <p className="max-w-[580px] text-[18px] leading-[1.6] max-md:text-[16px]">
+                <p className="max-w-[640px] text-[17px] leading-[1.65] max-md:text-[16px]">
                   Clone WhatsApp, Instagram, TikTok and more, sign in to a different
                   account in each copy, and switch between them in a single tap.
                 </p>
@@ -255,7 +255,7 @@ export function Hero() {
                     style={{ opacity: 0, transform: "translate3d(0, 50px, 0)", pointerEvents: "none" }}
                     className="absolute inset-x-[-40px] bottom-0 z-[1] flex flex-col items-center gap-4 text-center max-sm:inset-x-0"
                   >
-                    <h3 className="text-[38px] leading-[1.1] max-lg:text-[32px] max-sm:text-[26px]">
+                    <h3 className="text-[32px] leading-[1.1] max-lg:text-[28px] max-sm:text-[22px]">
                       Every account,
                       <br />
                       <span className="text-gradient">one tap away</span>
@@ -270,14 +270,23 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Gradient backdrop */}
+            {/* Backdrop: white glow at the top, light rays, deep indigo below */}
             <div
               ref={bgRef}
-              className="absolute inset-0 h-[30%] overflow-hidden rounded-[48px] max-sm:h-[26%] max-sm:rounded-[28px]"
+              className="absolute -inset-x-8 -top-[108px] h-[calc(30%+108px)] origin-top overflow-hidden rounded-b-[48px] max-lg:-inset-x-5 max-sm:-inset-x-3 max-sm:-top-[84px] max-sm:h-[calc(30%+84px)] max-sm:rounded-b-[28px]"
             >
-              <div className="absolute inset-0 animate-load-bg bg-[radial-gradient(55%_70%_at_12%_35%,#8b7cf8b3_0%,#8b7cf800_70%),radial-gradient(45%_60%_at_90%_25%,#c4b5fdcc_0%,#c4b5fd00_70%),radial-gradient(60%_60%_at_60%_100%,#7c6cf599_0%,#7c6cf500_70%),linear-gradient(180deg,#f3f1ff_0%,#e4e0ff_100%)]" />
-              <div className="absolute top-[58%] left-1/2 size-[1100px] -translate-x-1/2 rounded-full border-2 border-white/70 max-md:size-[700px]" />
-              <div className="absolute top-[72%] left-1/2 size-[1500px] -translate-x-1/2 rounded-full border border-white/50 max-md:size-[950px]" />
+              <div className="absolute inset-0 animate-load-bg">
+                {/* base colour: pale lavender at the top, rich indigo at the bottom */}
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,#dcd6ff_0%,#c3b8ff_22%,#8f7ff8_46%,#5b4bf0_70%,#4428e8_100%)] max-md:bg-[linear-gradient(180deg,#e4dfff_0%,#cfc6ff_38%,#8f7ff8_62%,#5b4bf0_82%,#4428e8_100%)]" />
+                {/* light rays fanning out from above the page */}
+                <div className="absolute inset-0 bg-[repeating-conic-gradient(from_90deg_at_50%_-25%,#ffffff00_0deg,#ffffffd9_2.5deg,#ffffff00_6deg,#ffffff00_11deg)] opacity-60 mix-blend-overlay blur-[10px] [mask-image:linear-gradient(180deg,#000_0%,#000_45%,transparent_80%)]" />
+                {/* bright white glow behind the headline */}
+                <div className="absolute inset-0 bg-[radial-gradient(48%_42%_at_50%_24%,#ffffff_0%,#fffffff2_30%,#ffffff99_55%,#ffffff00_100%)] max-md:bg-[radial-gradient(95%_48%_at_50%_26%,#ffffff_0%,#fffffff2_45%,#ffffffa6_70%,#ffffff00_100%)]" />
+                {/* side glows that deepen the edges */}
+                <div className="absolute inset-0 bg-[radial-gradient(30%_50%_at_0%_45%,#4f45ea66_0%,#4f45ea00_100%),radial-gradient(30%_50%_at_100%_45%,#4f45ea66_0%,#4f45ea00_100%)]" />
+              </div>
+              <div className="absolute top-[58%] left-1/2 size-[1100px] -translate-x-1/2 rounded-full border-2 border-white/40 max-md:size-[700px]" />
+              <div className="absolute top-[72%] left-1/2 size-[1500px] -translate-x-1/2 rounded-full border border-white/25 max-md:size-[950px]" />
             </div>
           </div>
         </div>
