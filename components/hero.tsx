@@ -3,7 +3,11 @@
 import { useEffect, useRef, type RefObject } from "react";
 import {
   ArrowRight,
+  CopyIcon,
+  FingerprintIcon,
+  LayersIcon,
   Phone,
+  ShortcutIcon,
   PlayButton,
   staticButtonStyles,
 } from "./ui";
@@ -75,6 +79,38 @@ function IconCluster({
   );
 }
 
+/** Feature callouts that slide in beside the phone once the app icons have flown away. */
+const callouts = [
+  {
+    side: "left",
+    icon: CopyIcon,
+    title: "Clone in seconds",
+    text: "Pick an app and get a fresh copy",
+    pos: "top-[110px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-sm:right-auto max-sm:left-0 max-sm:top-[40px]",
+  },
+  {
+    side: "right",
+    icon: LayersIcon,
+    title: "Data kept apart",
+    text: "Each copy has its own space",
+    pos: "top-[220px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-sm:left-auto max-sm:right-0 max-sm:top-[140px]",
+  },
+  {
+    side: "left",
+    icon: FingerprintIcon,
+    title: "Locked to you",
+    text: "PIN or fingerprint to open",
+    pos: "top-[360px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-sm:right-auto max-sm:left-0 max-sm:top-[250px]",
+  },
+  {
+    side: "right",
+    icon: ShortcutIcon,
+    title: "Switch in a tap",
+    text: "Jump between accounts instantly",
+    pos: "top-[470px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-sm:left-auto max-sm:right-0 max-sm:top-[350px]",
+  },
+] as const;
+
 export function Hero() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -85,6 +121,7 @@ export function Hero() {
   const card03Ref = useRef<HTMLDivElement>(null);
   const card04Ref = useRef<HTMLDivElement>(null);
   const extraRef = useRef<HTMLDivElement>(null);
+  const calloutRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Scroll-driven hero: progress runs 0-100 as the section scrolls past.
   useEffect(() => {
@@ -116,6 +153,17 @@ export function Hero() {
         ref.current.style.opacity = st.opacity;
         ref.current.style.visibility = st.opacity === "0" ? "hidden" : "visible";
       }
+      calloutRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const start = 26 + i * 2.5;
+        const inT = at([[start, 0], [start + 4, 1]], p);
+        const outT = at([[38, 0], [41, 1]], p);
+        const o = inT * (1 - outT);
+        const dir = callouts[i].side === "left" ? 1 : -1;
+        el.style.opacity = String(o);
+        el.style.visibility = o === 0 ? "hidden" : "visible";
+        el.style.transform = `translate3d(${dir * (1 - inT) * 60}px, ${-outT * 30}px, 0) scale3d(${0.9 + 0.1 * inT}, ${0.9 + 0.1 * inT}, 1)`;
+      });
       if (phoneRef.current) {
         const s = at([[40, 1], [48, 1.5]], p);
         const y = at([[40, 0], [48, tiny ? -420 : -600]], p);
@@ -207,6 +255,8 @@ export function Hero() {
                   ref={appRef}
                   className="relative flex w-[440px] flex-col items-center max-sm:w-full"
                 >
+                  {/* Soft glow that keeps the phone company once the hero backdrop scrolls away */}
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 -z-0 size-[820px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,#8b7cf84d,#c4b5fd26_55%,transparent)] max-sm:size-[480px]" />
                   <div
                     ref={phoneRef}
                     className="relative z-[1] w-[360px] transform-3d max-lg:w-[320px] max-sm:w-[230px]"
@@ -249,18 +299,53 @@ export function Hero() {
                     />
                   </div>
 
+                  {/* Feature callouts */}
+                  <div className="pointer-events-none absolute inset-0 z-[3]">
+                    {callouts.map((c, i) => (
+                      <div
+                        key={c.title}
+                        ref={(el) => {
+                          calloutRefs.current[i] = el;
+                        }}
+                        style={{ opacity: 0, visibility: "hidden" }}
+                        className={`absolute ${c.pos}`}
+                      >
+                        <div
+                          className={`flex items-center gap-3 ${c.side === "left" ? "flex-row" : "flex-row-reverse"} max-sm:flex-row`}
+                        >
+                          <div className="flex w-[290px] items-center gap-3.5 rounded-[22px] bg-white p-3.5 pr-5 shadow-[0_24px_50px_-20px_#2e159059,0_2px_6px_-2px_#0e0f1a14] ring-1 ring-line max-lg:[zoom:0.75] max-sm:[zoom:0.66]">
+                            <span className="grid size-12 shrink-0 place-items-center rounded-[15px] bg-brand text-white">
+                              <c.icon className="size-[22px]" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block font-heading text-[15px] font-semibold text-ink">
+                                {c.title}
+                              </span>
+                              <span className="block text-[13px] leading-[1.45] text-muted">{c.text}</span>
+                            </span>
+                          </div>
+                          {/* connector to the phone */}
+                          <span className={`flex items-center max-lg:hidden ${c.side === "right" ? "flex-row-reverse" : ""}`}>
+                            <span className="h-px w-16 bg-[repeating-linear-gradient(90deg,#4f45ea_0_4px,transparent_4px_8px)]" />
+                            <span className="size-2.5 rounded-full bg-primary ring-4 ring-primary/20" />
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
                   {/* Revealed once the phone zooms away */}
                   <div
                     ref={extraRef}
                     style={{ opacity: 0, transform: "translate3d(0, 50px, 0)", pointerEvents: "none" }}
-                    className="absolute inset-x-[-40px] bottom-0 z-[1] flex flex-col items-center gap-4 text-center max-sm:inset-x-0"
+                    className="absolute inset-x-[-160px] bottom-0 z-[1] flex flex-col items-center gap-4 text-center max-lg:inset-x-[-120px] max-sm:inset-x-0"
                   >
-                    <h3 className="text-[32px] leading-[1.1] max-lg:text-[28px] max-sm:text-[22px]">
+                    <h3 className="text-[48px] leading-[1.12] max-lg:text-[40px] max-sm:text-[28px]">
                       Every account,
                       <br />
                       <span className="text-gradient">one tap away</span>
                     </h3>
-                    <p className="max-w-[380px] text-[15px] leading-[1.6]">
+                    <p className="max-w-[420px] text-[16px] leading-[1.6] max-sm:text-[14px]">
                       Clone an app, sign in to your other account and switch
                       between them whenever you like.
                     </p>
