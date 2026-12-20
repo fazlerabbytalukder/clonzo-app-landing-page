@@ -222,7 +222,7 @@ export function Hero() {
                     {/* Real app icons that fly out on scroll */}
                     <IconCluster
                       cardRef={card02Ref}
-                      className="top-[300px] left-[-230px] size-[220px] max-lg:top-[290px] max-lg:left-[-190px] max-sm:top-[200px] max-sm:left-[-28px]"
+                      className="top-[300px] left-[-230px] size-[220px] max-lg:top-[290px] max-lg:left-[-190px] max-sm:top-[200px] max-sm:left-[8px]"
                       icons={[
                         { app: "whatsapp", size: 92, x: 70, y: 30, rot: -8 },
                         { app: "messenger", size: 60, x: 0, y: 140, rot: 10, delay: -2 },
