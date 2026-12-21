@@ -131,46 +131,6 @@ export function Phone({
   );
 }
 
-/* -------------------------------------------------------------- app tiles */
-
-export const apps = {
-  WhatsApp: { short: "Wa", bg: "#25a244", fg: "#fff" },
-  Facebook: { short: "Fb", bg: "#1877f2", fg: "#fff" },
-  Instagram: { short: "Ig", bg: "#e1306c", fg: "#fff" },
-  TikTok: { short: "Tk", bg: "#111111", fg: "#fff" },
-  YouTube: { short: "Yt", bg: "#e62117", fg: "#fff" },
-  Messenger: { short: "Ms", bg: "#8b5cf6", fg: "#fff" },
-  Telegram: { short: "Tg", bg: "#229ed9", fg: "#fff" },
-  Snapchat: { short: "Sc", bg: "#fffc00", fg: "#111" },
-  Discord: { short: "Dc", bg: "#5865f2", fg: "#fff" },
-  LinkedIn: { short: "In", bg: "#0a66c2", fg: "#fff" },
-  X: { short: "X", bg: "#111111", fg: "#fff" },
-  Reddit: { short: "Rd", bg: "#ff4500", fg: "#fff" },
-  Spotify: { short: "Sp", bg: "#1db954", fg: "#fff" },
-  Pinterest: { short: "Pi", bg: "#e60023", fg: "#fff" },
-} as const;
-
-export type AppName = keyof typeof apps;
-
-export function AppTile({
-  name,
-  className = "size-10 text-[13px] rounded-[12px]",
-}: {
-  name: AppName;
-  className?: string;
-}) {
-  const a = apps[name];
-  return (
-    <span
-      aria-hidden="true"
-      style={{ backgroundColor: a.bg, color: a.fg }}
-      className={`inline-grid shrink-0 place-items-center font-body font-bold ${className}`}
-    >
-      {a.short}
-    </span>
-  );
-}
-
 /* ------------------------------------------------------------------ icons */
 
 type IconProps = SVGProps<SVGSVGElement>;

@@ -40,12 +40,12 @@ export function Footer() {
               <h4 className="font-body text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
                 {c.title}
               </h4>
-              <ul className="mt-4 flex flex-col gap-3">
+              <ul className="mt-2.5 flex flex-col">
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="text-[15px] font-medium text-ink transition-colors hover:text-primary"
+                      className="inline-block py-1.5 text-[15px] font-medium text-ink transition-colors hover:text-primary"
                     >
                       {l.label}
                     </a>

@@ -1,7 +1,7 @@
 import { Reveal } from "./reveal";
-import { AppTile, PlayButton, buttonStyles } from "./ui";
+import { PlayButton, buttonStyles } from "./ui";
 
-const tiles = ["WhatsApp", "Instagram", "TikTok", "Telegram", "Facebook", "Snapchat"] as const;
+const logos = ["whatsapp", "instagram", "tiktok", "telegram", "facebook", "snapchat"];
 
 export function Cta() {
   return (
@@ -13,11 +13,15 @@ export function Cta() {
             <div className="pointer-events-none absolute top-1/2 left-1/2 size-[620px] -translate-1/2 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute top-1/2 left-1/2 size-[360px] -translate-1/2 rounded-full border border-white/10" />
 
-            {tiles.map((t, i) => (
-              <AppTile
-                key={t}
-                name={t}
-                className={`absolute size-16 rounded-[18px] text-[20px] animate-float shadow-float max-lg:hidden ${
+            {logos.map((name, i) => (
+              <img
+                key={name}
+                src={`/apps/${name}.svg`}
+                alt=""
+                width={72}
+                height={72}
+                loading="lazy"
+                className={`absolute size-[72px] animate-float rounded-full bg-white p-1 shadow-float max-lg:hidden ${
                   [
                     "top-12 left-[8%] -rotate-12",
                     "bottom-14 left-[14%] rotate-6 [animation-delay:-2s]",

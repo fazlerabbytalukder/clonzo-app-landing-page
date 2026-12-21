@@ -82,6 +82,14 @@
       opacity: 1;
     }
   }
+  @keyframes step-fill {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
   @keyframes step-progress {
     from {
       transform: scaleX(0);
@@ -149,11 +157,13 @@
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
+    text-wrap: balance;
     color: var(--color-ink);
   }
 
   p {
     margin: 0;
+    text-wrap: pretty;
     color: var(--color-muted);
   }
 

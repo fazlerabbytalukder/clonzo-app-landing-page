@@ -151,7 +151,7 @@ export function Tools() {
                     Call, email or chat with the Duplix team, right from Settings.
                   </p>
                 </div>
-                <span className="flex items-center gap-2 rounded-full bg-lavender-soft px-3.5 py-2 text-[13px] font-semibold text-primary">
+                <span className="flex shrink-0 items-center gap-2 rounded-full bg-lavender-soft px-3.5 py-2 text-[13px] font-semibold text-primary">
                   <ClockIcon className="size-4" />
                   Most replies within 2 hours
                 </span>

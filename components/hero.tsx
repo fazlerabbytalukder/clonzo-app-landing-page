@@ -52,7 +52,7 @@ function IconCluster({
 }) {
   return (
     <div ref={cardRef} aria-hidden="true" className={`absolute ${className}`}>
-      <div className="relative size-full max-lg:[zoom:0.7] max-sm:[zoom:0.5]">
+      <div className="relative size-full max-lg:[zoom:0.7] max-md:[zoom:0.5]">
         {icons.map((i) => (
           <span
             key={i.app}
@@ -86,28 +86,28 @@ const callouts = [
     icon: CopyIcon,
     title: "Clone in seconds",
     text: "Pick an app and get a fresh copy",
-    pos: "top-[110px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-sm:right-auto max-sm:left-0 max-sm:top-[40px]",
+    pos: "top-[110px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-md:right-auto max-md:left-0 max-md:top-[40px]",
   },
   {
     side: "right",
     icon: LayersIcon,
     title: "Data kept apart",
     text: "Each copy has its own space",
-    pos: "top-[220px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-sm:left-auto max-sm:right-0 max-sm:top-[140px]",
+    pos: "top-[220px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-md:left-auto max-md:right-0 max-md:top-[140px]",
   },
   {
     side: "left",
     icon: FingerprintIcon,
     title: "Locked to you",
     text: "PIN or fingerprint to open",
-    pos: "top-[360px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-sm:right-auto max-sm:left-0 max-sm:top-[250px]",
+    pos: "top-[360px] right-[calc(100%-8px)] max-lg:right-[calc(100%-50px)] max-md:right-auto max-md:left-0 max-md:top-[250px]",
   },
   {
     side: "right",
     icon: ShortcutIcon,
     title: "Switch in a tap",
     text: "Jump between accounts instantly",
-    pos: "top-[470px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-sm:left-auto max-sm:right-0 max-sm:top-[350px]",
+    pos: "top-[470px] left-[calc(100%-8px)] max-lg:left-[calc(100%-50px)] max-md:left-auto max-md:right-0 max-md:top-[350px]",
   },
 ] as const;
 
@@ -231,7 +231,7 @@ export function Hero() {
                 </h1>
               </div>
               <div className="animate-load-in [animation-delay:300ms]">
-                <p className="max-w-[640px] text-[17px] leading-[1.65] max-md:text-[16px]">
+                <p className="max-w-[640px] text-[17px] leading-[1.65] text-ink/75 max-md:text-[16px]">
                   Clone WhatsApp, Instagram, TikTok and more, sign in to a different
                   account in each copy, and switch between them in a single tap.
                 </p>
@@ -259,7 +259,7 @@ export function Hero() {
                   <div className="pointer-events-none absolute top-1/2 left-1/2 -z-0 size-[820px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,#8b7cf84d,#c4b5fd26_55%,transparent)] max-sm:size-[480px]" />
                   <div
                     ref={phoneRef}
-                    className="relative z-[1] w-[360px] transform-3d max-lg:w-[320px] max-sm:w-[230px]"
+                    className="relative z-[1] w-[360px] transform-3d max-lg:w-[320px] max-md:w-[260px] max-sm:w-[230px]"
                   >
                     <Phone
                       src="/app/home-2.png"
@@ -272,7 +272,7 @@ export function Hero() {
                     {/* Real app icons that fly out on scroll */}
                     <IconCluster
                       cardRef={card02Ref}
-                      className="top-[300px] left-[-230px] size-[220px] max-lg:top-[290px] max-lg:left-[-190px] max-sm:top-[200px] max-sm:left-[8px]"
+                      className="top-[300px] left-[-230px] size-[220px] max-lg:top-[290px] max-lg:left-[-160px] max-md:top-[230px] max-md:left-[-20px] max-sm:top-[200px] max-sm:left-[-8px]"
                       icons={[
                         { app: "whatsapp", size: 92, x: 70, y: 30, rot: -8 },
                         { app: "messenger", size: 60, x: 0, y: 140, rot: 10, delay: -2 },
@@ -281,7 +281,7 @@ export function Hero() {
                     />
                     <IconCluster
                       cardRef={card03Ref}
-                      className="top-[90px] right-[-250px] size-[240px] max-lg:top-[60px] max-lg:right-[-200px] max-sm:top-[30px] max-sm:right-[-92px]"
+                      className="top-[90px] right-[-250px] size-[240px] max-lg:top-[60px] max-lg:right-[-200px] max-md:top-[40px] max-md:right-[-125px] max-sm:top-[30px] max-sm:right-[-92px]"
                       icons={[
                         { app: "instagram", size: 96, x: 40, y: 60, rot: 8, delay: -1 },
                         { app: "tiktok", size: 64, x: 160, y: 10, rot: -10, delay: -3 },
@@ -290,7 +290,7 @@ export function Hero() {
                     />
                     <IconCluster
                       cardRef={card04Ref}
-                      className="right-[-210px] bottom-[110px] size-[220px] max-lg:right-[-190px] max-lg:bottom-[40px] max-sm:right-[-86px] max-sm:bottom-[20px]"
+                      className="right-[-210px] bottom-[110px] size-[220px] max-lg:right-[-190px] max-lg:bottom-[40px] max-md:right-[-130px] max-sm:right-[-86px] max-sm:bottom-[20px]"
                       icons={[
                         { app: "facebook", size: 88, x: 60, y: 60, rot: -6, delay: -2.5 },
                         { app: "youtube", size: 58, x: 0, y: 0, rot: 10, delay: -4.5 },
@@ -311,9 +311,9 @@ export function Hero() {
                         className={`absolute ${c.pos}`}
                       >
                         <div
-                          className={`flex items-center gap-3 ${c.side === "left" ? "flex-row" : "flex-row-reverse"} max-sm:flex-row`}
+                          className={`flex items-center gap-3 ${c.side === "left" ? "flex-row" : "flex-row-reverse"} max-md:flex-row`}
                         >
-                          <div className="flex w-[290px] items-center gap-3.5 rounded-[22px] bg-white p-3.5 pr-5 shadow-[0_24px_50px_-20px_#2e159059,0_2px_6px_-2px_#0e0f1a14] ring-1 ring-line max-lg:[zoom:0.75] max-sm:[zoom:0.66]">
+                          <div className="flex w-[290px] items-center gap-3.5 rounded-[22px] bg-white p-3.5 pr-5 shadow-[0_24px_50px_-20px_#2e159059,0_2px_6px_-2px_#0e0f1a14] ring-1 ring-line max-lg:[zoom:0.75] max-md:[zoom:0.66]">
                             <span className="grid size-12 shrink-0 place-items-center rounded-[15px] bg-brand text-white">
                               <c.icon className="size-[22px]" />
                             </span>
@@ -358,7 +358,7 @@ export function Hero() {
             {/* Backdrop: white glow at the top, light rays, deep indigo below */}
             <div
               ref={bgRef}
-              className="absolute -inset-x-8 -top-[108px] h-[calc(30%+108px)] origin-top overflow-hidden rounded-b-[48px] max-lg:-inset-x-5 max-sm:-inset-x-3 max-sm:-top-[84px] max-sm:h-[calc(30%+84px)] max-sm:rounded-b-[28px]"
+              className="absolute -inset-x-8 -top-[108px] h-[calc(30%+108px)] min-h-[760px] origin-top overflow-hidden rounded-b-[48px] max-lg:-inset-x-5 max-sm:-inset-x-3 max-sm:-top-[84px] max-sm:h-[calc(30%+84px)] max-sm:rounded-b-[28px]"
             >
               <div className="absolute inset-0 animate-load-bg">
                 {/* base colour: pale lavender at the top, rich indigo at the bottom */}
@@ -366,7 +366,7 @@ export function Hero() {
                 {/* light rays fanning out from above the page */}
                 <div className="absolute inset-0 bg-[repeating-conic-gradient(from_90deg_at_50%_-25%,#ffffff00_0deg,#ffffffd9_2.5deg,#ffffff00_6deg,#ffffff00_11deg)] opacity-60 mix-blend-overlay blur-[10px] [mask-image:linear-gradient(180deg,#000_0%,#000_45%,transparent_80%)]" />
                 {/* bright white glow behind the headline */}
-                <div className="absolute inset-0 bg-[radial-gradient(48%_42%_at_50%_24%,#ffffff_0%,#fffffff2_30%,#ffffff99_55%,#ffffff00_100%)] max-md:bg-[radial-gradient(95%_48%_at_50%_26%,#ffffff_0%,#fffffff2_45%,#ffffffa6_70%,#ffffff00_100%)]" />
+                <div className="absolute -top-[190px] left-1/2 h-[880px] w-[96%] -translate-x-1/2 bg-[radial-gradient(closest-side,#ffffff_0%,#fffffff2_30%,#ffffff99_55%,#ffffff00_100%)] max-md:w-[230%]" />
                 {/* side glows that deepen the edges */}
                 <div className="absolute inset-0 bg-[radial-gradient(30%_50%_at_0%_45%,#4f45ea66_0%,#4f45ea00_100%),radial-gradient(30%_50%_at_100%_45%,#4f45ea66_0%,#4f45ea00_100%)]" />
               </div>

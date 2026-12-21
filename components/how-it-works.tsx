@@ -2,30 +2,78 @@
 
 import { useEffect, useState } from "react";
 import { Reveal } from "./reveal";
-import { Phone, SectionHeading } from "./ui";
+import {
+  CopyIcon,
+  MinusIcon,
+  PencilIcon,
+  Phone,
+  PlusIcon,
+  SectionHeading,
+  ShortcutIcon,
+} from "./ui";
+
+const appImg = "size-9 rounded-full bg-white p-0.5 shadow-card";
+
+/** Small picture of what happens in each step. */
+const visuals = [
+  <span key="pick" className="flex -space-x-2.5">
+    {["whatsapp", "instagram", "tiktok"].map((a) => (
+      <img key={a} src={`/apps/${a}.svg`} alt="" width={36} height={36} className={appImg} />
+    ))}
+  </span>,
+  <span
+    key="name"
+    className="flex items-center gap-2 rounded-full bg-white py-1 pr-3.5 pl-1 text-[13px] font-semibold text-ink shadow-card"
+  >
+    <img src="/apps/tiktok.svg" alt="" width={28} height={28} className="size-7" />
+    Work
+  </span>,
+  <span
+    key="count"
+    className="flex items-center gap-3 rounded-full bg-white px-3 py-2 text-[14px] font-bold text-ink shadow-card"
+  >
+    <MinusIcon className="size-3.5 text-primary" />
+    12
+    <PlusIcon className="size-3.5 text-primary" />
+  </span>,
+  <span key="switch" className="flex items-center gap-2">
+    {["1", "2"].map((n) => (
+      <span key={n} className="relative">
+        <img src="/apps/whatsapp.svg" alt="" width={36} height={36} className={appImg} />
+        <span className="absolute -right-1 -bottom-1 grid size-[18px] place-items-center rounded-full bg-primary text-[10px] font-bold text-white ring-2 ring-white">
+          {n}
+        </span>
+      </span>
+    ))}
+  </span>,
+];
 
 const steps = [
   {
+    icon: PlusIcon,
     title: "Pick your apps",
-    text: "Tap + and choose from popular or installed apps. Search the list, or select several and clone them together.",
+    text: "Choose from popular or installed apps, one or several at a time.",
     screen: "/app/home-3.png",
     alt: "Add clone screen with popular and installed apps",
   },
   {
+    icon: PencilIcon,
     title: "Make it yours",
-    text: "Keep the original icon or use a photo, give the clone a name like “TikTok Personal” and switch on app lock.",
+    text: "Give the clone a name and an icon you’ll recognize at a glance.",
     screen: "/app/home-6.png",
     alt: "Rename clone sheet with quick names Personal, Work, Business and Second",
   },
   {
+    icon: CopyIcon,
     title: "Choose how many",
-    text: "Need more than one? Use + and − to set the number of copies, then clone them all in one tap.",
+    text: "Set the number of copies, then make them all in one tap.",
     screen: "/app/home-5.png",
     alt: "Clone actions sheet with a stepper set to 12 and a Clone 12 copies button",
   },
   {
+    icon: ShortcutIcon,
     title: "Sign in and switch",
-    text: "Open the clone and sign in to your other account. Both stay signed in, one tap apart on your Duplix home.",
+    text: "Use your other account in the clone. Both stay signed in.",
     screen: "/app/home-2.png",
     alt: "Duplix home screen with recently used apps and all clones",
   },
@@ -59,13 +107,19 @@ export function HowItWorks() {
         </Reveal>
 
         <div
-          className="mt-14 grid grid-cols-[1fr_1.1fr] items-center gap-10 max-lg:grid-cols-1"
+          className="mt-14 grid grid-cols-[1fr_1.1fr] items-stretch gap-6 max-lg:grid-cols-1"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div role="tablist" aria-label="Steps" className="flex flex-col gap-3">
+          <div
+            role="tablist"
+            aria-label="Steps"
+            aria-orientation="vertical"
+            className="flex flex-col rounded-sheet bg-card p-4 ring-1 ring-line max-sm:p-2"
+          >
             {steps.map((s, i) => {
               const on = i === active;
+              const reached = i <= active;
               return (
                 <button
                   key={s.title}
@@ -73,45 +127,45 @@ export function HowItWorks() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActive(i)}
-                  className={`relative flex cursor-pointer gap-4 overflow-hidden rounded-tile p-5 text-left transition-[background-color,box-shadow] duration-300 ${
-                    on ? "bg-card shadow-float ring-1 ring-primary/30" : "ring-1 ring-transparent hover:bg-card/60"
+                  className={`relative flex flex-1 cursor-pointer items-center gap-5 rounded-tile px-5 py-6 text-left transition-colors duration-300 max-sm:gap-3.5 max-sm:px-3 max-sm:py-5 ${
+                    on ? "bg-lavender-soft" : "hover:bg-canvas"
                   }`}
                 >
-                  <span
-                    className={`grid size-9 shrink-0 place-items-center rounded-full font-heading text-[14px] font-bold transition-colors duration-300 ${
-                      on ? "bg-brand text-white shadow-glow" : "bg-lavender-soft text-primary"
-                    }`}
-                  >
-                    {i + 1}
-                  </span>
-                  <span>
-                    <span className="block font-heading text-[18px] font-bold tracking-[-0.01em] text-ink">
-                      {s.title}
-                    </span>
-                    <span
-                      className={`grid transition-[grid-template-rows,opacity] duration-500 ${
-                        on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      }`}
-                    >
-                      <span className="min-h-0 overflow-hidden">
-                        <span className="block pt-1.5 text-[15px] leading-[1.6] text-muted">
-                          {s.text}
-                        </span>
-                      </span>
-                    </span>
-                  </span>
-                  {on && (
-                    <span className="absolute inset-x-5 bottom-0 h-[3px] overflow-hidden rounded-full bg-lavender-soft">
-                      <span
-                        key={`${active}-${paused}`}
-                        style={{
-                          animation: `step-progress ${DURATION}ms linear forwards`,
-                          animationPlayState: paused ? "paused" : "running",
-                        }}
-                        className="block h-full origin-left bg-primary"
-                      />
+                  {/* line to the next step; fills while this step plays */}
+                  {i < steps.length - 1 && (
+                    <span className="absolute top-[calc(50%+36px)] left-[47px] z-[1] h-[calc(100%-72px)] w-0.5 overflow-hidden rounded-full bg-primary/15 max-sm:left-[35px]">
+                      {reached && (
+                        <span
+                          key={`${on}-${paused}`}
+                          style={
+                            on && !paused
+                              ? { animation: `step-fill ${DURATION}ms linear forwards` }
+                              : undefined
+                          }
+                          className="block h-full origin-top bg-primary"
+                        />
+                      )}
                     </span>
                   )}
+                  <span
+                    className={`grid size-14 shrink-0 place-items-center rounded-[18px] transition-colors duration-300 max-sm:size-12 max-sm:rounded-[15px] ${
+                      reached ? "bg-brand text-white" : "bg-lavender-soft text-primary"
+                    }`}
+                  >
+                    <s.icon className="size-6 max-sm:size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-semibold text-primary">Step {i + 1}</span>
+                    <span className="mt-0.5 block font-heading text-[18px] leading-[1.3] font-bold tracking-[-0.01em] text-ink max-sm:text-[16px]">
+                      {s.title}
+                    </span>
+                    <span className="mt-1.5 block max-w-[300px] text-[14.5px] leading-[1.55] text-muted max-sm:text-[14px]">
+                      {s.text}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 max-sm:hidden">
+                    {visuals[i]}
+                  </span>
                 </button>
               );
             })}

@@ -128,33 +128,33 @@ export function AppMarquee() {
         </Reveal>
 
         <Reveal>
-          <div className="group relative mx-auto aspect-square w-full max-w-[600px] max-sm:max-w-[360px]">
+          <div className="group @container relative mx-auto aspect-square w-full max-w-[600px]">
             {/* soft glow */}
             <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,#8b7cf866,#c4b5fd33_60%,transparent)]" />
 
             <Ring
               apps={outer}
-              radius="[--r:250px] max-sm:[--r:150px]"
-              iconClass="size-14 max-sm:size-9"
+              radius="[--r:41.5cqw]"
+              iconClass="size-[max(9.4cqw,32px)]"
               duration={70}
               reverse
             />
             <Ring
               apps={inner}
-              radius="[--r:150px] max-sm:[--r:90px]"
-              iconClass="size-16 max-sm:size-11"
+              radius="[--r:25cqw]"
+              iconClass="size-[max(10.7cqw,38px)]"
               duration={45}
             />
 
             {/* centre: the Duplix icon with pulsing rings */}
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
-              <span className="absolute inset-0 animate-ping rounded-[30px] bg-primary/25 [animation-duration:2.6s] max-sm:rounded-[20px]" />
+              <span className="absolute inset-0 animate-ping rounded-[5cqw] bg-primary/25 [animation-duration:2.6s]" />
               <img
                 src="/app/app-icon.png"
                 alt="Duplix"
                 width={512}
                 height={512}
-                className="relative size-[120px] rounded-[30px] shadow-[0_30px_60px_-20px_#4428e8a6] max-sm:size-[76px] max-sm:rounded-[20px]"
+                className="relative size-[20cqw] rounded-[5cqw] shadow-[0_30px_60px_-20px_#4428e8a6]"
               />
             </div>
           </div>

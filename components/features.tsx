@@ -156,7 +156,6 @@ export function Features() {
                 }
                 text="Every clone keeps its own data, separate from your main apps. Use different accounts side by side without signing in and out."
               />
-              <TextLink href="#privacy">How we keep it private</TextLink>
               <div className="my-8 h-px w-full bg-[linear-gradient(90deg,#0e0f1a00,#0e0f1a26_15%,#0e0f1a26_85%,#0e0f1a00)]" />
               <div className="flex flex-col gap-5">
                 {points.map((pt, i) => (
@@ -196,7 +195,7 @@ export function Features() {
                   <span className="grid size-11 place-items-center rounded-xl bg-lavender-soft text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                     <f.icon className="size-5" />
                   </span>
-                  <h3 className="mt-5 flex items-center gap-2 text-[17px] tracking-[-0.01em]">
+                  <h3 className="mt-5 flex flex-wrap items-center gap-2 text-[17px] tracking-[-0.01em]">
                     {f.title}
                     {f.premium && (
                       <span className="rounded-full bg-premium-soft px-2 py-0.5 font-body text-[11px] font-bold tracking-normal text-premium">
