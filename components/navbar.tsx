@@ -2,7 +2,37 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { navLinks, site } from "@/lib/site";
-import { Logo, PlayIcon } from "./ui";
+import { ClockIcon, Logo, PlayIcon } from "./ui";
+
+/** The header download button: "Coming soon" until the Play listing is live. */
+function GetApp({ className }: { className: string }) {
+  if (!site.playStoreLive) {
+    return (
+      <span
+        aria-disabled="true"
+        className={`${className} cursor-not-allowed bg-lavender-soft text-primary-strong ring-1 ring-primary/30 ring-inset`}
+      >
+        <ClockIcon className="size-4" />
+        Coming soon
+      </span>
+    );
+  }
+  return (
+    <a
+      href={site.playStoreUrl}
+      target="_blank"
+      rel="noopener"
+      className={`${className} bg-brand text-white transition-opacity duration-300 hover:opacity-90`}
+    >
+      <PlayIcon className="size-3.5" />
+      Get the app
+    </a>
+  );
+}
+
+/** Smooth scrolling, unless the visitor asked for reduced motion. */
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 /** Smooth-scroll to in-page anchors. */
 export function scrollToHash(e: MouseEvent<HTMLAnchorElement>, onDone?: () => void) {
@@ -14,7 +44,7 @@ export function scrollToHash(e: MouseEvent<HTMLAnchorElement>, onDone?: () => vo
   onDone?.();
   window.scrollTo({
     top: target.getBoundingClientRect().top + window.scrollY - 72,
-    behavior: "smooth",
+    behavior: scrollBehavior(),
   });
   history.replaceState(null, "", href);
 }
@@ -61,7 +91,7 @@ export function Navbar() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-[1000] flex h-[76px] animate-load-fade items-center px-4 max-sm:h-[68px] max-sm:px-3">
+    <header className="sticky top-0 z-[1000] flex h-[76px] items-center px-4 max-sm:h-[68px] max-sm:px-3">
       <div
         className="relative mx-auto flex h-[60px] w-full max-w-[1180px] items-center justify-between rounded-[10px] border border-line bg-white/95 pr-2 pl-4 backdrop-blur-xl"
       >
@@ -72,7 +102,7 @@ export function Navbar() {
           onClick={(e) => {
             e.preventDefault();
             close();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
           }}
         >
           <Logo />
@@ -94,13 +124,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={site.playStoreUrl}
-            className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-brand px-5 text-[15px] font-semibold text-white transition-opacity duration-300 hover:opacity-90 max-sm:hidden"
-          >
-            <PlayIcon className="size-3.5" />
-            Get the app
-          </a>
+          <GetApp className="inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[15px] font-semibold max-sm:hidden" />
           <button
             type="button"
             aria-label="Menu"
@@ -144,13 +168,7 @@ export function Navbar() {
                   {label}
                 </a>
               ))}
-              <a
-                href={site.playStoreUrl}
-                className="mt-1 flex h-12 items-center justify-center gap-2 rounded-[8px] bg-brand text-[15px] font-semibold text-white"
-              >
-                <PlayIcon className="size-4" />
-                Get the app
-              </a>
+              <GetApp className="mt-1 flex h-12 items-center justify-center gap-2 rounded-[8px] text-[15px] font-semibold" />
             </div>
           </div>
         </div>

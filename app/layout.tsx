@@ -1,34 +1,46 @@
 import type { Metadata } from "next";
-import { Poppins, Unbounded } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
+import { description, site, title } from "@/lib/site";
 import "./globals.css";
 
 /** Headings */
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
 /** Body text */
-const poppins = Poppins({
-  variable: "--font-poppins",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Duplix: One phone. Multiple accounts.",
-  description:
-    "Duplix makes a second, separate copy of the apps on your Android phone, so you can stay signed in to more than one account side by side.",
-  icons: {
-    icon: "/app/app-icon.png",
-    apple: "/app/app-icon.png",
+  metadataBase: new URL(site.siteUrl),
+  title,
+  description,
+  applicationName: site.name,
+  authors: [{ name: site.publisher }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

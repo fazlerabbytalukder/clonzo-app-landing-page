@@ -1,7 +1,8 @@
+import { mailto } from "@/lib/site";
 import { Reveal } from "./reveal";
 import { PlayButton, buttonStyles } from "./ui";
 
-const logos = ["whatsapp", "instagram", "tiktok", "telegram", "facebook", "snapchat"];
+const logos = ["whatsapp", "instagram", "telegram", "facebook"];
 
 export function Cta() {
   return (
@@ -23,12 +24,10 @@ export function Cta() {
                 loading="lazy"
                 className={`absolute size-[72px] animate-float rounded-full bg-white p-1 shadow-float max-lg:hidden ${
                   [
-                    "top-12 left-[8%] -rotate-12",
-                    "bottom-14 left-[14%] rotate-6 [animation-delay:-2s]",
-                    "top-1/2 left-[3%] rotate-3 [animation-delay:-4s]",
-                    "top-12 right-[8%] rotate-12 [animation-delay:-1s]",
-                    "right-[14%] bottom-14 -rotate-6 [animation-delay:-3s]",
-                    "top-1/2 right-[3%] -rotate-3 [animation-delay:-5s]",
+                    "top-14 left-[7%] -rotate-12",
+                    "top-14 right-[7%] rotate-12 [animation-delay:-1s]",
+                    "bottom-14 left-[12%] rotate-6 [animation-delay:-2s]",
+                    "right-[12%] bottom-14 -rotate-6 [animation-delay:-3s]",
                   ][i]
                 }`}
               />
@@ -38,12 +37,12 @@ export function Cta() {
               <h2 className="text-[42px] leading-[1.15] text-white max-lg:text-[34px] max-sm:text-[26px]">
                 Your second account is one tap away
               </h2>
-              <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-white/75 max-sm:text-[15px]">
-                Download Duplix for free and set up your first clone in under a minute.
+              <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-white/90 max-sm:text-[15px]">
+                Clonzo is free. Pick an app, make a copy and sign in.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <PlayButton variant="light" />
-                <a href="#contact" className={buttonStyles.ghostLight}>
+                <a href={mailto} className={buttonStyles.ghostLight}>
                   Talk to support
                 </a>
               </div>

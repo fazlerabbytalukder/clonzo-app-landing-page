@@ -1,4 +1,4 @@
-import { navLinks, site } from "@/lib/site";
+import { mailto, navLinks, site } from "@/lib/site";
 import { Logo, PlayButton } from "./ui";
 
 const columns = [
@@ -6,15 +6,14 @@ const columns = [
   {
     title: "Support",
     links: [
-      { href: site.supportUrl, label: "Contact us" },
-      { href: "#faq", label: "FAQ" },
+      { href: mailto, label: "Contact us" },
     ],
   },
   {
     title: "Legal",
     links: [
       { href: site.privacyUrl, label: "Privacy Policy" },
-      { href: site.termsUrl, label: "Terms of Use" },
+      { href: site.termsUrl, label: "Terms and Conditions" },
     ],
   },
 ];
@@ -29,22 +28,22 @@ export function Footer() {
               <Logo />
             </a>
             <p className="max-w-[300px] text-[15px] leading-[1.6]">
-              {site.tagline} Clone your favourite apps and keep every account separate and
-              private.
+              {site.tagline} Clone your apps and keep each account separate.
             </p>
-            <PlayButton label="Get it on Google Play" />
+            <PlayButton />
           </div>
 
           {columns.map((c) => (
             <div key={c.title}>
-              <h4 className="font-body text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
+              <h2 className="font-body text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
                 {c.title}
-              </h4>
+              </h2>
               <ul className="mt-2.5 flex flex-col">
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
+                      {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                       className="inline-block py-1.5 text-[15px] font-medium text-ink transition-colors hover:text-primary"
                     >
                       {l.label}
@@ -57,7 +56,9 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-muted">
-          <span>© 2026 {site.name}. All rights reserved.</span>
+          <span>
+            © 2026 {site.name} by {site.publisher}. All rights reserved.
+          </span>
           <span className="max-w-[560px]">
             App names and logos belong to their respective owners. {site.name} is not affiliated
             with or endorsed by them.

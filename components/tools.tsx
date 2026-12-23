@@ -1,13 +1,11 @@
-import { site } from "@/lib/site";
+import { mailto, site } from "@/lib/site";
 import { Reveal } from "./reveal";
 import {
   ChatIcon,
-  ClockIcon,
   GlobeIcon,
   MailIcon,
   MoonIcon,
   Phone,
-  PhoneIcon,
   SectionHeading,
   StorageIcon,
 } from "./ui";
@@ -27,23 +25,20 @@ function CardText({ icon: I, title, text }: { icon: typeof GlobeIcon; title: str
   );
 }
 
-const languages = [
-  ["EN", "English", "#4f45ea"],
-  ["AR", "العربية", "#16a34a"],
-  ["BN", "বাংলা", "#dc2626"],
-  ["HI", "हिन्दी", "#ea580c"],
-  ["UR", "اردو", "#0d9488"],
-  ["FR", "Français", "#e11d48"],
-  ["TR", "Türkçe", "#db2777"],
-  ["IT", "Italiano", "#65a30d"],
-  ["KO", "한국어", "#9333ea"],
-] as const;
-
-const contacts = [
-  { icon: PhoneIcon, title: "Give us a call", text: "Mon–Sat, 10:00–18:30", tint: "bg-[#e0edff] text-[#2563eb]" },
-  { icon: MailIcon, title: "Send an email", text: "We reply Mon–Sat", tint: "bg-[#f3e8ff] text-[#9333ea]" },
-  { icon: ChatIcon, title: "WhatsApp", text: "Chat with the support team", tint: "bg-[#dcfce7] text-[#16a34a]" },
-  { icon: ChatIcon, title: "Telegram", text: "Updates and community", tint: "bg-[#e0f2fe] text-[#0284c7]" },
+/** Every language the app ships in, each written in its own script. */
+const languages: { code: string; name: string; color: string; rtl?: boolean }[] = [
+  { code: "en", name: "English", color: "#4f45ea" },
+  { code: "hi", name: "हिन्दी", color: "#ea580c" },
+  { code: "bn", name: "বাংলা", color: "#dc2626" },
+  { code: "id", name: "Bahasa Indonesia", color: "#b91c1c" },
+  { code: "ar", name: "العربية", color: "#16a34a", rtl: true },
+  { code: "es", name: "Español", color: "#ca8a04" },
+  { code: "pt", name: "Português", color: "#15803d" },
+  { code: "ru", name: "Русский", color: "#2563eb" },
+  { code: "tr", name: "Türkçe", color: "#db2777" },
+  { code: "vi", name: "Tiếng Việt", color: "#c2410c" },
+  { code: "zh", name: "简体中文", color: "#be123c" },
+  { code: "ur", name: "اردو", color: "#0d9488", rtl: true },
 ];
 
 export function Tools() {
@@ -69,12 +64,12 @@ export function Tools() {
               <CardText
                 icon={StorageIcon}
                 title="Storage at a glance"
-                text="See how much space Duplix uses, split into cloned apps, app data and cache, with a breakdown for every app."
+                text="See how much space Clonzo uses, with a breakdown for every app."
               />
               <div className="relative mt-8 -mb-40 flex justify-center max-lg:-mb-56 max-sm:-mb-32">
                 <Phone
-                  src="/app/settings-8.png"
-                  alt="Storage screen: 7.8 GB used by Duplix, split by cloned apps, app data and cache"
+                  src="/app/phone-storage.webp"
+                  alt="Clonzo phone storage screen showing the space used, with a list of apps"
                   className="w-[260px] transition-transform duration-500 group-hover:-translate-y-3 max-sm:w-[220px]"
                 />
               </div>
@@ -87,21 +82,24 @@ export function Tools() {
               <CardText
                 icon={GlobeIcon}
                 title="Speaks your language"
-                text="Use Duplix in the language you're most comfortable with."
+                text="Use Clonzo in any of 12 languages."
               />
               <div className="mt-6 flex flex-wrap gap-2">
-                {languages.map(([code, name, color]) => (
+                {languages.map((l) => (
                   <span
-                    key={code}
+                    key={l.code}
                     className="flex items-center gap-1.5 rounded-full bg-canvas py-1 pr-3 pl-1 text-[13px] font-medium text-ink"
                   >
                     <span
-                      style={{ backgroundColor: color }}
-                      className="grid size-6 place-items-center rounded-full text-[10px] font-bold text-white"
+                      aria-hidden="true"
+                      style={{ backgroundColor: l.color }}
+                      className="grid size-6 place-items-center rounded-full text-[10px] font-bold text-white uppercase"
                     >
-                      {code}
+                      {l.code}
                     </span>
-                    {name}
+                    <span lang={l.code} dir={l.rtl ? "rtl" : undefined}>
+                      {l.name}
+                    </span>
                   </span>
                 ))}
               </div>
@@ -115,22 +113,22 @@ export function Tools() {
               <CardText
                 icon={MoonIcon}
                 title="Light or dark"
-                text="Switch to dark mode for late-night scrolling. Duplix looks just as good either way."
+                text="Switch to dark mode for late evenings."
               />
               <div className="relative mt-6 -mb-28 flex justify-center gap-3">
                 <img
-                  src="/app/home.png"
-                  alt=""
-                  width={390}
-                  height={844}
+                  src="/app/home-groups.webp"
+                  alt="Clonzo home screen in light mode"
+                  width={1080}
+                  height={2400}
                   loading="lazy"
                   className="w-[130px] rounded-[18px] ring-4 ring-white/10"
                 />
                 <img
-                  src="/app/home-dark.png"
-                  alt=""
-                  width={390}
-                  height={844}
+                  src="/app/home-groups-dark.webp"
+                  alt="Clonzo home screen in dark mode"
+                  width={1080}
+                  height={2400}
                   loading="lazy"
                   className="mt-6 w-[130px] rounded-[18px] ring-4 ring-white/10 transition-transform duration-500 group-hover:-translate-y-3"
                 />
@@ -141,37 +139,30 @@ export function Tools() {
           {/* Contact */}
           <Reveal className="col-span-2 max-sm:col-span-1">
             <div id="contact" className={`${card} scroll-mt-24 bg-card p-8 max-sm:p-6`}>
-              <div className="flex items-start justify-between gap-6 max-md:flex-col">
+              <div className="flex items-center justify-between gap-6 max-md:flex-col max-md:items-start">
                 <div className="relative z-[1]">
                   <span className="grid size-10 place-items-center rounded-xl bg-lavender-soft text-primary">
                     <ChatIcon className="size-5" />
                   </span>
-                  <h3 className="mt-4 text-[20px] tracking-[-0.01em]">Real people, ready to help</h3>
+                  <h3 className="mt-4 text-[20px] tracking-[-0.01em]">Questions? Write to us.</h3>
                   <p className="mt-2 max-w-[360px] text-[14.5px] leading-[1.6]">
-                    Call, email or chat with the Duplix team, right from Settings.
+                    Send an email and tell us what happened.
                   </p>
                 </div>
-                <span className="flex shrink-0 items-center gap-2 rounded-full bg-lavender-soft px-3.5 py-2 text-[13px] font-semibold text-primary">
-                  <ClockIcon className="size-4" />
-                  Most replies within 2 hours
-                </span>
-              </div>
-              <div className="mt-6 grid grid-cols-4 gap-3 max-md:grid-cols-2">
-                {contacts.map((c) => (
-                  <a
-                    key={c.title}
-                    href={site.supportUrl}
-                    className="flex flex-col gap-3 rounded-tile bg-canvas p-4 transition-colors duration-300 hover:bg-lavender-soft"
-                  >
-                    <span className={`grid size-9 place-items-center rounded-xl ${c.tint}`}>
-                      <c.icon className="size-[18px]" />
+                <a
+                  href={mailto}
+                  className="flex max-w-full shrink-0 items-center gap-3 rounded-tile bg-canvas py-3 pr-5 pl-3 transition-colors duration-300 hover:bg-lavender-soft"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white">
+                    <MailIcon className="size-[18px]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[12.5px] text-muted">Email support</span>
+                    <span className="block text-[15px] font-semibold break-all text-ink">
+                      {site.supportEmail}
                     </span>
-                    <span>
-                      <span className="block text-[14px] font-semibold text-ink">{c.title}</span>
-                      <span className="block text-[12.5px] text-muted">{c.text}</span>
-                    </span>
-                  </a>
-                ))}
+                  </span>
+                </a>
               </div>
             </div>
           </Reveal>

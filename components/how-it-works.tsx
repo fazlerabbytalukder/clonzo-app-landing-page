@@ -17,7 +17,7 @@ const appImg = "size-9 rounded-full bg-white p-0.5 shadow-card";
 /** Small picture of what happens in each step. */
 const visuals = [
   <span key="pick" className="flex -space-x-2.5">
-    {["whatsapp", "instagram", "tiktok"].map((a) => (
+    {["whatsapp", "instagram", "telegram"].map((a) => (
       <img key={a} src={`/apps/${a}.svg`} alt="" width={36} height={36} className={appImg} />
     ))}
   </span>,
@@ -25,7 +25,7 @@ const visuals = [
     key="name"
     className="flex items-center gap-2 rounded-full bg-white py-1 pr-3.5 pl-1 text-[13px] font-semibold text-ink shadow-card"
   >
-    <img src="/apps/tiktok.svg" alt="" width={28} height={28} className="size-7" />
+    <img src="/apps/whatsapp.svg" alt="" width={28} height={28} className="size-7" />
     Work
   </span>,
   <span
@@ -33,7 +33,7 @@ const visuals = [
     className="flex items-center gap-3 rounded-full bg-white px-3 py-2 text-[14px] font-bold text-ink shadow-card"
   >
     <MinusIcon className="size-3.5 text-primary" />
-    12
+    2
     <PlusIcon className="size-3.5 text-primary" />
   </span>,
   <span key="switch" className="flex items-center gap-2">
@@ -52,30 +52,30 @@ const steps = [
   {
     icon: PlusIcon,
     title: "Pick your apps",
-    text: "Choose from popular or installed apps, one or several at a time.",
-    screen: "/app/home-3.png",
-    alt: "Add clone screen with popular and installed apps",
+    text: "Tap New Clone and pick one app or several.",
+    screen: "/app/new-clone-picked.webp",
+    alt: "Clonzo New Clone screen with several installed apps selected",
   },
   {
     icon: PencilIcon,
     title: "Make it yours",
-    text: "Give the clone a name and an icon you’ll recognize at a glance.",
-    screen: "/app/home-6.png",
-    alt: "Rename clone sheet with quick names Personal, Work, Business and Second",
+    text: "Give the clone a name and a picture, or add a lock.",
+    screen: "/app/clone-setup-named.webp",
+    alt: "Clonzo clone setup screen with a name typed in for the new clone",
   },
   {
     icon: CopyIcon,
-    title: "Choose how many",
-    text: "Set the number of copies, then make them all in one tap.",
-    screen: "/app/home-5.png",
-    alt: "Clone actions sheet with a stepper set to 12 and a Clone 12 copies button",
+    title: "Add more copies",
+    text: "Need more? Long-press a clone, set the number and tap Make more.",
+    screen: "/app/manage-clone.webp",
+    alt: "Clonzo manage clone sheet with a number of copies and a Make more button",
   },
   {
     icon: ShortcutIcon,
     title: "Sign in and switch",
-    text: "Use your other account in the clone. Both stay signed in.",
-    screen: "/app/home-2.png",
-    alt: "Duplix home screen with recently used apps and all clones",
+    text: "Open the clone and sign in to your other account.",
+    screen: "/app/home-opened-lately.webp",
+    alt: "Clonzo home screen listing recently opened clones",
   },
 ];
 
@@ -84,12 +84,21 @@ const DURATION = 5000;
 export function HowItWorks() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduce(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reduce) return;
     const id = setTimeout(() => setActive((a) => (a + 1) % steps.length), DURATION);
     return () => clearTimeout(id);
-  }, [active, paused]);
+  }, [active, paused, reduce]);
 
   return (
     <section id="how-it-works" className="scroll-mt-20 pt-[140px] max-lg:pt-24">
@@ -102,7 +111,7 @@ export function HowItWorks() {
                 Your second account in <span className="text-gradient">four steps</span>
               </>
             }
-            text="No setup to learn. If you can install an app, you can clone one."
+            text="No setup to learn. Pick an app and Clonzo does the rest."
           />
         </Reveal>
 
@@ -138,7 +147,7 @@ export function HowItWorks() {
                         <span
                           key={`${on}-${paused}`}
                           style={
-                            on && !paused
+                            on && !paused && !reduce
                               ? { animation: `step-fill ${DURATION}ms linear forwards` }
                               : undefined
                           }

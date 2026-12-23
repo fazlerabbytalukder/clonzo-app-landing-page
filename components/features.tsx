@@ -3,12 +3,12 @@ import { Reveal } from "./reveal";
 import { ShowcasePanel } from "./deploy-image";
 import {
   ArrowRight,
-  CalculatorIcon,
+  BackupIcon,
   CopyIcon,
-  FingerprintIcon,
   GlobeIcon,
   LayersIcon,
   PencilIcon,
+  SendIcon,
   ShortcutIcon,
   StorageIcon,
   SectionHeading,
@@ -30,17 +30,17 @@ const points = [
   {
     icon: PencilIcon,
     title: "Make it yours.",
-    text: "Rename any clone and give it an icon from your gallery or camera.",
+    text: "Rename any clone and give it a picture from your gallery or camera.",
   },
   {
     icon: ShortcutIcon,
-    title: "Home-screen shortcut.",
-    text: "Pin a clone to your home screen and open it like any app.",
+    title: "Home screen icon.",
+    text: "Pin a clone and open it like any app.",
   },
   {
     icon: StorageIcon,
     title: "Tidy storage.",
-    text: "See what each clone uses, then clear its cache or force stop it.",
+    text: "See what each clone uses, clear its cache or stop it.",
   },
 ];
 
@@ -48,49 +48,46 @@ const grid: {
   icon: (p: { className?: string }) => ReactNode;
   title: string;
   text: string;
-  premium?: boolean;
 }[] = [
   {
     icon: CopyIcon,
     title: "Clone in a few taps",
-    text: "Pick from popular and installed apps, or select several at once and clone them together.",
+    text: "Pick one app or select several and clone them together.",
   },
   {
     icon: LayersIcon,
     title: "A space of its own",
-    text: "Every clone keeps its own sign-in, settings and data, apart from the original app and from other clones.",
+    text: "Every clone keeps its own sign-in, settings and data.",
   },
   {
-    icon: FingerprintIcon,
-    title: "App lock",
-    text: "Lock Duplix with a private PIN, or unlock with your fingerprint in one touch.",
-    premium: true,
+    icon: BackupIcon,
+    title: "Save & Recover",
+    text: "Keep your clone list and preferences in a password-protected file. Logins and chats are not included.",
   },
   {
-    icon: CalculatorIcon,
-    title: "Disguise as calculator",
-    text: "Duplix can look like a calculator. Type your PIN and press = to open it.",
-    premium: true,
+    icon: SendIcon,
+    title: "Send to a clone",
+    text: "Share a photo or file from another app straight into a clone.",
   },
   {
     icon: PencilIcon,
     title: "Your name, your icon",
-    text: "Call a clone “TikTok Personal” or “Work”, and pick its icon so you never mix them up.",
+    text: "Call one WhatsApp and the other Work, and change the picture so you never mix them up.",
   },
   {
     icon: StorageIcon,
     title: "Storage at a glance",
-    text: "See space used per app, split into app, data and cache, and clear what you don't need.",
+    text: "See the space each app uses and clear the cache you don't need.",
   },
   {
     icon: ShortcutIcon,
-    title: "Shortcuts & sharing",
-    text: "Add any clone to your home screen, or share Duplix with a friend in a tap.",
+    title: "Pin to your home screen",
+    text: "Put any clone next to your other apps.",
   },
   {
     icon: GlobeIcon,
     title: "Your language, your theme",
-    text: "Light or dark mode, in English, Arabic, Bangla, Hindi, Urdu, French, Turkish, Italian, Korean and more.",
+    text: "Light or dark, in 12 languages including English, Bangla, Hindi, Urdu, Arabic and Spanish.",
   },
 ];
 
@@ -104,19 +101,19 @@ export function Features() {
             <div>
               <SectionHeading
                 align="left"
-                eyebrow="Clone any app"
+                eyebrow="Clone your apps"
                 title={
                   <>
-                    Two accounts. <span className="text-gradient">Zero logouts.</span>
+                    Two accounts. <span className="text-gradient">No signing in and out.</span>
                   </>
                 }
-                text="Social, games, work, shopping and more. Pick an app, choose how many copies you need and Duplix makes them in one go."
+                text="Messaging, social, work or games. Pick one app or several, and Clonzo makes a separate copy of each."
               />
               <TextLink href="#how-it-works">See how it works</TextLink>
               <div className="mt-12 grid grid-cols-2 gap-5 max-sm:mt-8 max-sm:gap-3">
                 {[
-                  { value: "12×", text: "Copies of one app, made in a single go." },
-                  { value: "1 tap", text: "To jump between your accounts." },
+                  { value: "2+", text: "Copies of one app. Free storage and memory set the limit." },
+                  { value: "1 tap", text: "To open your other account." },
                 ].map((s, i) => (
                   <Reveal
                     key={s.value}
@@ -133,8 +130,8 @@ export function Features() {
               </div>
             </div>
             <ShowcasePanel
-              src="/app/home-4.png"
-              alt="Clone TikTok sheet with icon, app name and app lock options"
+              src="/app/clone-setup.webp"
+              alt="Clonzo clone setup screen for a new clone, with fields for its name and picture"
             />
           </div>
 
@@ -142,8 +139,8 @@ export function Features() {
           <div className="grid grid-cols-[1.05fr_1fr] items-center gap-x-16 max-lg:flex max-lg:flex-col-reverse max-lg:items-stretch max-lg:gap-y-10">
             <ShowcasePanel
               tone="sky"
-              src="/app/settings-9.png"
-              alt="TikTok clone sheet showing storage used by app, data and cache, with edit name and force stop"
+              src="/app/phone-storage-app.webp"
+              alt="Clonzo phone storage screen for one app, split into app, files and logins, and cache"
             />
             <div>
               <SectionHeading
@@ -154,7 +151,7 @@ export function Features() {
                     Each clone, <span className="text-gradient">its own space.</span>
                   </>
                 }
-                text="Every clone keeps its own data, separate from your main apps. Use different accounts side by side without signing in and out."
+                text="Every clone keeps its own data, apart from your main app and from other clones."
               />
               <div className="my-8 h-px w-full bg-[linear-gradient(90deg,#0e0f1a00,#0e0f1a26_15%,#0e0f1a26_85%,#0e0f1a00)]" />
               <div className="flex flex-col gap-5">
@@ -178,14 +175,14 @@ export function Features() {
         <div className="pt-[140px] max-lg:pt-24">
           <Reveal>
             <SectionHeading
-              eyebrow="Why Duplix"
+              eyebrow="Why Clonzo"
               title={
                 <>
                   Built for people with{" "}
                   <span className="text-gradient">more than one account</span>
                 </>
               }
-              text="Work and personal. A shop and a profile. Two game saves. Duplix gives each account a separate space on the same phone."
+              text="Work and personal. A shop and a profile. Two game saves. Clonzo gives each account its own space on the same phone."
             />
           </Reveal>
           <div className="mt-14 grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1 max-sm:gap-3">
@@ -195,14 +192,7 @@ export function Features() {
                   <span className="grid size-11 place-items-center rounded-xl bg-lavender-soft text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                     <f.icon className="size-5" />
                   </span>
-                  <h3 className="mt-5 flex flex-wrap items-center gap-2 text-[17px] tracking-[-0.01em]">
-                    {f.title}
-                    {f.premium && (
-                      <span className="rounded-full bg-premium-soft px-2 py-0.5 font-body text-[11px] font-bold tracking-normal text-premium">
-                        Premium
-                      </span>
-                    )}
-                  </h3>
+                  <h3 className="mt-5 text-[17px] tracking-[-0.01em]">{f.title}</h3>
                   <p className="mt-2 text-[14px] leading-[1.6]">{f.text}</p>
                 </div>
               </Reveal>

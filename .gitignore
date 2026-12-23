@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw app screenshots (copied into public/app as WebP)
+/clonzo-screenshots

@@ -41,17 +41,49 @@ export const buttonStyles = {
   ghostLight: `${buttonBase} bg-white/10 text-white ring-1 ring-white/30 ring-inset hover:bg-white/20`,
 };
 
+/** How the download button looks while the Play listing is not live yet. */
+const soonBase =
+  "inline-flex h-[52px] cursor-not-allowed items-center justify-center gap-2.5 rounded-full px-6 font-body text-[15px] font-semibold whitespace-nowrap select-none";
+const soonStyles = {
+  onLight: `${soonBase} bg-white/80 text-primary-strong ring-1 ring-primary/35 ring-inset ring-dashed`,
+  onDark: `${soonBase} bg-white/12 text-white ring-1 ring-white/50 ring-inset`,
+};
+
+/**
+ * Download button. While `site.playStoreLive` is false it is a disabled, non-link
+ * element that says the app is coming soon; afterwards it links to Google Play.
+ */
 export function PlayButton({
   variant = "primary",
-  label = "Download for Android",
+  label = "Get it on Google Play",
+  soonLabel = "Coming soon on Google Play",
+  still = false,
   className,
 }: {
   variant?: keyof typeof buttonStyles;
   label?: string;
+  soonLabel?: string;
+  /** No hover or press motion. */
+  still?: boolean;
+  /** Extra classes, such as a width on small screens. */
   className?: string;
 }) {
+  if (!site.playStoreLive) {
+    const dark = variant === "light" || variant === "ghostLight";
+    return (
+      <span aria-disabled="true" className={`${soonStyles[dark ? "onDark" : "onLight"]} ${className ?? ""}`}>
+        <ClockIcon className="size-[18px]" />
+        {soonLabel}
+      </span>
+    );
+  }
   return (
-    <a href={site.playStoreUrl} className={className ?? buttonStyles[variant]}>
+    <a
+      href={site.playStoreUrl}
+      target="_blank"
+      rel="noopener"
+      className={`${still && variant === "primary" ? staticButtonStyles.primary : buttonStyles[variant]} ${className ?? ""}`}
+    >
       <PlayIcon className="size-[18px]" />
       {label}
     </a>
@@ -102,7 +134,11 @@ export function SectionHeading({
 
 /* ------------------------------------------------------------------ phone */
 
-/** A phone bezel around one of the app's screens (390x844 renders from Figma). */
+/**
+ * A phone bezel around one of the app's screenshots (1080x2400, a 9:20 screen).
+ * The camera is a small punch-hole in the middle of the status bar, clear of the
+ * clock on the left and the icons on the right.
+ */
 export function Phone({
   src,
   alt,
@@ -116,17 +152,18 @@ export function Phone({
 }) {
   return (
     <div
-      className={`relative rounded-[15%/7%] bg-[#14121f] p-[3.2%] shadow-[0_40px_80px_-30px_#2e159080,inset_0_0_0_1px_#ffffff1a] ${className}`}
+      className={`relative rounded-[14%/6.4%] bg-[#14121f] p-[3%] shadow-[0_40px_80px_-30px_#2e159080,inset_0_0_0_1px_#ffffff1a] ${className}`}
     >
       <img
         src={src}
         alt={alt}
-        width={390}
-        height={844}
+        width={1080}
+        height={2400}
         loading={priority ? "eager" : "lazy"}
-        className="block w-full rounded-[12.5%/5.8%]"
+        fetchPriority={priority ? "high" : undefined}
+        className="block aspect-[9/20] w-full rounded-[11.5%/5.2%] bg-canvas"
       />
-      <span className="absolute top-[3.2%] left-1/2 mt-[2.4%] h-[3.4%] w-[30%] -translate-x-1/2 rounded-full bg-[#14121f]" />
+      <span className="absolute top-[1.9%] left-1/2 aspect-square w-[3.6%] -translate-x-1/2 rounded-full bg-[#14121f] ring-2 ring-[#2a2738]" />
     </div>
   );
 }
@@ -196,10 +233,21 @@ export const ShieldIcon = (p: IconProps) => (
     <path d="m9 12 2 2 4-4" />
   </Icon>
 );
-export const CalculatorIcon = (p: IconProps) => (
+export const SendIcon = (p: IconProps) => (
   <Icon {...p}>
-    <rect x="5" y="3" width="14" height="18" rx="3" />
-    <path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" />
+    <path d="M20.5 3.5 10 14" />
+    <path d="M20.5 3.5 14 20.5l-4-6.5-6.5-4 17-6.5Z" />
+  </Icon>
+);
+export const BackupIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M7 18.5A4.5 4.5 0 0 1 6.5 9.6 6 6 0 0 1 18 8.6a4 4 0 0 1-.5 9.9" />
+    <path d="M12 12v8M9 15l3-3 3 3" />
+  </Icon>
+);
+export const FolderIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z" />
   </Icon>
 );
 export const PencilIcon = (p: IconProps) => (
